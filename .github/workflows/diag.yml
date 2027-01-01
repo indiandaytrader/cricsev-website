@@ -1,14 +1,83 @@
-name: diag
+name: cleanup
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
-  diag:
+  cleanup:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: |
-          echo CLASSES
-          grep -rhoE 'class="[^"]*(match|tournament|fixture|live)[^"]*"' --include='*.html' --include='*.js' . | sort | uniq -c | sort -rn | head -n 100
-          echo FILES_WITH_CARDS
-          grep -rlE '(match|tournament)-(card|item|row)' --include='*.html' --include='*.js' . || true
-          echo SAMPLE_TEXT
-          grep -RhoE '>[^<]{2,80}<' --include='*.html' . | tr -d '<>' | grep -iE '(vs|cup|league|trophy|champions|premier|tournament|overs|wickets|won by)' | sort | uniq -c | sort -rn | head -n 120
+          pip install -q beautifulsoup4
+          python3 <<'PY'
+          from bs4 import BeautifulSoup
+          import glob, re
+          fake_names=["Weekend Cup","T20 League","CricSev Premier League","City Cup","Elite Championship","Local Premier League","District Women","Bravely Men","Amateur Champions","Sunday League","Monsoon Cup"]
+          remove_classes={"match-card","tournament-card","match-row","live-card","fixture-row","ticker-item","tournament-row","match-item","tournament-item"}
+          total=0
+          for path in sorted(glob.glob("**/*.html",recursive=True)):
+              soup=BeautifulSoup(open(path,encoding="utf-8"),"html.parser")
+              removed=0
+              for el in list(soup.find_all(True)):
+                  if el.parent is None: continue
+                  classes=set(el.get("class") or [])
+                  if classes & remove_classes:
+                      el.decompose(); removed+=1
+              for s in list(soup.find_all(string=True)):
+                  if s.parent is None: continue
+                  t=str(s).strip()
+                  if t.startswith("Sample preview"):
+                      p=s.parent
+                      if p.name in ("p","span","small","div"): p.decompose(); removed+=1
+                      else: s.extract(); removed+=1
+                  elif any(n in t for n in fake_names):
+                      anc=s.parent
+                      target=None
+                      for _ in range(6):
+                          if anc is None or anc.name in ("body","main","section"): break
+                          cls=" ".join(anc.get("class") or [])
+                          if anc.name=="article" or re.search(r"card|row|item|ticker",cls): target=anc
+                          anc=anc.parent
+                      if target is not None and target.parent is not None:
+                          target.decompose(); removed+=1
+              for track in soup.select(".ticker-track"):
+                  if track.get_text(strip=True):
+                      track.clear(); track.append(soup.new_tag("span")); track.span.string="No live matches yet"
+                      removed+=1
+              if path.split("/")[-1] in ("live-matches.html","tournaments.html","match-centre.html"):
+                  for tbody in soup.find_all("tbody"):
+                      rows=tbody.find_all("tr",recursive=False)
+                      if rows:
+                          cols=max([len(r.find_all(["td","th"],recursive=False)) for r in rows]+[1])
+                          tbody.clear()
+                          tr=soup.new_tag("tr"); td=soup.new_tag("td",colspan=str(cols))
+                          td.string="No data yet — real matches and tournaments will appear here after launch."
+                          tr.append(td); tbody.append(tr); removed+=len(rows)
+                  for lst in soup.find_all(["ul","ol"]):
+                      cls=" ".join(lst.get("class") or [])
+                      if re.search(r"fixture|match|tournament|leaderboard|points",cls) and lst.find("li"):
+                          removed+=len(lst.find_all("li")); lst.clear()
+                          li=soup.new_tag("li"); li.string="No data yet."; lst.append(li)
+              for grid in soup.find_all(True):
+                  cls=set(grid.get("class") or [])
+                  if cls & {"match-grid","matches-grid","tournament-grid","tournaments-grid","live-grid","cards-grid"} and not grid.find(True):
+                      is_t=any("tournament" in c for c in cls)
+                      d=soup.new_tag("div")
+                      d["style"]="grid-column:1/-1;text-align:center;padding:2.5rem 1rem;opacity:.75"
+                      d.string="No tournaments yet. Real tournaments will appear here after launch." if is_t else "No matches yet. Real matches will appear here after launch."
+                      grid.append(d)
+              if removed:
+                  open(path,"w",encoding="utf-8").write(str(soup))
+                  print(path,"removed",removed); total+=removed
+          print("TOTAL",total)
+          PY
+          echo REMAINING_FAKE_NAMES
+          grep -RInE 'Weekend Cup|T20 League|CricSev Premier League|City Cup|Elite Championship|Local Premier League|Sample preview' --include='*.html' --include='*.js' . || true
+          echo REMAINING_CARDS
+          grep -RInE 'class="[^"]*(match-card|tournament-card|match-row)' --include='*.html' . || true
+          rm -f .github/workflows/diag.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Remove fake matches and tournaments"
+          git push
