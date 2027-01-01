@@ -1,52 +1,31 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Free Cricket Tools &amp; Calculators Online | CricSev</title>
-  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:wght@400;500;600;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css">
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Free Cricket Tools &amp; Calculators Online | CricSev</title>
+<link href="assets/images/logo.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:wght@400;500;600;700&amp;family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="assets/css/styles.css" rel="stylesheet"/>
 </head>
 <body>
-  <header id="cs-header"></header>
-  <section class="page-hero-red"><div class="hero-inner"><h1>Free Cricket Tools &amp; Calculators</h1><p>Online toss coin flip, NRR calculator, and random team generator — all working right here.</p></div></section>
-  <main class="section-pad">
-    <div class="container">
-      <div class="grid-3">
-        <!-- Working Coin Toss -->
-        <div class="match-card text-center">
-          <h2 style="font-size:20px;margin:0 0 10px;">Online Toss</h2>
-          <div id="toss-coin" style="width:92px;height:92px;border-radius:50%;background:linear-gradient(135deg,#F5DA99,#C9943E);color:#1C160C;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;margin:18px auto;box-shadow:var(--shadow-sm);">TOSS</div>
-          <p id="toss-result" class="text-muted" style="font-size:14px;min-height:22px;">Tap below to flip the match coin.</p>
-          <button class="btn btn-teal btn-sm" type="button" onclick="const r = Math.random() < 0.5 ? 'HEADS' : 'TAILS'; document.getElementById('toss-coin').textContent = r; document.getElementById('toss-result').textContent = 'Result: ' + r + '!';">Flip Coin</button>
-        </div>
+<header id="cs-header"></header>
+<section class="page-hero-red"><div class="hero-inner"><h1>Free Cricket Tools &amp; Calculators</h1><p>Online toss coin flip, NRR calculator, and random team generator — all working right here.</p></div></section>
+<main class="section-pad">
+<div class="container">
+<div class="grid-3">
+<!-- Working Coin Toss -->
 
-        <!-- Working Net Run Rate Calculator -->
-        <div class="match-card">
-          <h2 style="font-size:20px;margin:0 0 12px;text-align:center;">NRR Calculator</h2>
-          <div style="display:grid;gap:8px;font-size:13px;">
-            <input id="nrr-rs" type="number" placeholder="Runs Scored (e.g. 160)" style="height:38px;padding:0 10px;border:1px solid #DDD;border-radius:6px;">
-            <input id="nrr-of" type="number" step="0.1" placeholder="Overs Faced (e.g. 20)" style="height:38px;padding:0 10px;border:1px solid #DDD;border-radius:6px;">
-            <input id="nrr-rc" type="number" placeholder="Runs Conceded (e.g. 140)" style="height:38px;padding:0 10px;border:1px solid #DDD;border-radius:6px;">
-            <input id="nrr-ob" type="number" step="0.1" placeholder="Overs Bowled (e.g. 20)" style="height:38px;padding:0 10px;border:1px solid #DDD;border-radius:6px;">
-            <button class="btn btn-teal btn-sm" type="button" onclick="calculateNRR();">Calculate NRR</button>
-            <div id="nrr-out" style="text-align:center;font-weight:700;color:var(--brand-red);min-height:22px;"></div>
-          </div>
-        </div>
+<!-- Working Net Run Rate Calculator -->
 
-        <!-- Working Team Splitter -->
-        <div class="match-card">
-          <h2 style="font-size:20px;margin:0 0 12px;text-align:center;">Team Generator</h2>
-          <textarea id="team-names" rows="4" placeholder="Enter player names separated by commas" style="width:100%;padding:10px;border:1px solid #DDD;border-radius:6px;font-size:13px;resize:vertical;">Aarav, Rohan, Vikram, Kabir, Siddharth, Arjun, Rahul, Dev</textarea>
-          <button class="btn btn-teal btn-sm" style="width:100%;margin-top:8px;" type="button" onclick="splitTeams();">Split Into 2 Teams</button>
-          <div id="team-out" style="margin-top:10px;font-size:13px;line-height:1.5;"></div>
-        </div>
-      </div>
-    </div>
-  </main>
-  <footer id="cs-footer"></footer>
-  <script src="assets/js/config.js"></script><script src="assets/js/main.js"></script>
-  <script>
+<!-- Working Team Splitter -->
+
+</div>
+</div>
+</main>
+<footer id="cs-footer"></footer>
+<script src="assets/js/config.js"></script><script src="assets/js/main.js"></script>
+<script>
     function calculateNRR() {
       const rs = parseFloat(document.getElementById("nrr-rs").value) || 0;
       const of = parseFloat(document.getElementById("nrr-of").value) || 1;

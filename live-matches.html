@@ -1,86 +1,43 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Live Cricket Scores | Scorecard &amp; Commentary — CricSev</title>
-  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:wght@400;500;600;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css">
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Live Cricket Scores | Scorecard &amp; Commentary — CricSev</title>
+<link href="assets/images/logo.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:wght@400;500;600;700&amp;family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="assets/css/styles.css" rel="stylesheet"/>
 </head>
 <body>
-  <header id="cs-header"></header>
-  <main class="section-pad">
-    <div class="container">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:24px;">
-        <h1 style="font-size:28px; font-weight:500; margin:0;">Live cricket matches <span class="text-teal">(Near me)</span></h1>
-        <div class="tab-pills" style="margin:0;" data-tab-group="matches">
-          <button class="tab-pill active" data-filter="all">All</button>
-          <button class="tab-pill" data-filter="live">Live</button>
-          <button class="tab-pill" data-filter="upcoming">Upcoming</button>
-        </div>
-      </div>
+<header id="cs-header"></header>
+<main class="section-pad">
+<div class="container">
+<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:24px;">
+<h1 style="font-size:28px; font-weight:500; margin:0;">Live cricket matches <span class="text-teal">(Near me)</span></h1>
+<div class="tab-pills" data-tab-group="matches" style="margin:0;">
+<button class="tab-pill active" data-filter="all">All</button>
+<button class="tab-pill" data-filter="live">Live</button>
+<button class="tab-pill" data-filter="upcoming">Upcoming</button>
+</div>
+</div>
+<div class="grid-2" id="match-grid">
 
-      <div class="grid-2" id="match-grid">
-        <article class="match-card" data-tab-item="matches" data-category="live">
-          <div class="match-card-head"><h2 class="match-title">Sample Match Preview</h2><span class="live-pill">&#9654; Live</span></div>
-          <div class="match-meta">Greenfield Stadium, Pune, 20 Ov., League Matches</div>
-          <div class="team-score-row leading"><span>Deccan Strikers</span><span>142/4 <small style="font-weight:400;color:#666;">(15.3)</small></span></div>
-          <div class="team-score-row"><span>Metro Warriors</span><span>0/0 <small>(0.0)</small></span></div>
-          <div class="match-toss"><strong>Deccan Strikers</strong> won the toss and elected to bat</div>
-        </article>
 
-        <article class="match-card" data-tab-item="matches" data-category="live">
-          <div class="match-card-head"><h2 class="match-title">City Cup Knockout T10</h2><span class="live-pill">&#9654; Live</span></div>
-          <div class="match-meta">Civic Sports Ground, Ahmedabad, 10 Ov., Quarter Final</div>
-          <div class="team-score-row leading"><span>Riverfront XI</span><span>88/2 <small style="font-weight:400;color:#666;">(7.4)</small></span></div>
-          <div class="team-score-row"><span>Westside Lions</span><span>0/0 <small>(0.0)</small></span></div>
-          <div class="match-toss"><strong>Westside Lions</strong> won the toss and elected to field</div>
-        </article>
 
-        <article class="match-card" data-tab-item="matches" data-category="live">
-          <div class="match-card-head"><h2 class="match-title">District Women's Championship</h2><span class="live-pill">&#9654; Live</span></div>
-          <div class="match-meta">Central Oval, Jaipur, 20 Ov., League Matches</div>
-          <div class="team-score-row leading"><span>Pink City Blossoms</span><span>114/3 <small style="font-weight:400;color:#666;">(14.0)</small></span></div>
-          <div class="team-score-row"><span>Royal Eves</span><span>0/0 <small>(0.0)</small></span></div>
-          <div class="match-toss"><strong>Pink City Blossoms</strong> won the toss and elected to bat</div>
-        </article>
 
-        <article class="match-card" data-tab-item="matches" data-category="live">
-          <div class="match-card-head"><h2 class="match-title">Sunday Corporate Shield</h2><span class="live-pill">&#9654; Live</span></div>
-          <div class="match-meta">Tech Park Turf, Bengaluru, 12 Ov., Round One</div>
-          <div class="team-score-row leading"><span>Byte Blazers</span><span>76/5 <small style="font-weight:400;color:#666;">(8.5)</small></span></div>
-          <div class="team-score-row"><span>Cloud Kings</span><span>0/0 <small>(0.0)</small></span></div>
-          <div class="match-toss"><strong>Byte Blazers</strong> won the toss and elected to bat</div>
-        </article>
 
-        <article class="match-card" data-tab-item="matches" data-category="upcoming">
-          <div class="match-card-head"><h2 class="match-title">Monsoon Box Cricket Bash</h2><span class="live-pill" style="background:#555;">Upcoming</span></div>
-          <div class="match-meta">Arena Turf, Mumbai, 8 Ov., Semi Final &middot; Today 7:30 PM</div>
-          <div class="team-score-row leading"><span>Harbour Hawks</span><span>—</span></div>
-          <div class="team-score-row"><span>Suburban Titans</span><span>—</span></div>
-          <div class="match-toss">Toss scheduled 15 minutes before start</div>
-        </article>
 
-        <article class="match-card" data-tab-item="matches" data-category="live">
-          <div class="match-card-head"><h2 class="match-title">Amateur Champions Trophy</h2><span class="live-pill">&#9654; Live</span></div>
-          <div class="match-meta">University Ground, Hyderabad, 15 Ov., League Matches</div>
-          <div class="team-score-row leading"><span>Nizam Challengers</span><span>109/4 <small style="font-weight:400;color:#666;">(11.2)</small></span></div>
-          <div class="team-score-row"><span>Coastal Riders</span><span>0/0 <small>(0.0)</small></span></div>
-          <div class="match-toss"><strong>Nizam Challengers</strong> won the toss and elected to bat</div>
-        </article>
-      </div>
-
-      <div class="text-center" style="margin-top:32px;">
-        <button class="btn btn-teal-outline" type="button" onclick="window.cricsevToast('Demo match feed shown — connect your live API or CricSev app backend to stream real-time scores.');">Load more</button>
-      </div>
-
-      <div class="section-soft" style="margin-top:48px; padding:28px; border-radius:12px;">
-        <h2 style="font-size:20px; margin:0 0 8px;">Follow Ball-by-Ball Local Cricket Scores on CricSev</h2>
-        <p class="text-muted" style="margin:0; font-size:14.5px;">Sample match cards demonstrate the exact CricSev live-score layout. Download the CricSev Android APK to start scoring your own matches and publishing live scorecards instantly.</p>
-      </div>
-    </div>
-  </main>
-  <footer id="cs-footer"></footer>
-  <script src="assets/js/config.js"></script><script src="assets/js/main.js"></script>
+</div>
+<div class="text-center" style="margin-top:32px;">
+<button class="btn btn-teal-outline" onclick="window.cricsevToast('Demo match feed shown — connect your live API or CricSev app backend to stream real-time scores.');" type="button">Load more</button>
+</div>
+<div class="section-soft" style="margin-top:48px; padding:28px; border-radius:12px;">
+<h2 style="font-size:20px; margin:0 0 8px;">Follow Ball-by-Ball Local Cricket Scores on CricSev</h2>
+<p class="text-muted" style="margin:0; font-size:14.5px;">Sample match cards demonstrate the exact CricSev live-score layout. Download the CricSev Android APK to start scoring your own matches and publishing live scorecards instantly.</p>
+</div>
+</div>
+</main>
+<footer id="cs-footer"></footer>
+<script src="assets/js/config.js"></script><script src="assets/js/main.js"></script>
 </body>
 </html>
