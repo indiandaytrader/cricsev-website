@@ -1,0 +1,14 @@
+name: diag
+on: workflow_dispatch
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo CLASSES
+          grep -rhoE 'class="[^"]*(match|tournament|fixture|live)[^"]*"' --include='*.html' --include='*.js' . | sort | uniq -c | sort -rn | head -n 100
+          echo FILES_WITH_CARDS
+          grep -rlE '(match|tournament)-(card|item|row)' --include='*.html' --include='*.js' . || true
+          echo SAMPLE_TEXT
+          grep -RhoE '>[^<]{2,80}<' --include='*.html' . | tr -d '<>' | grep -iE '(vs|cup|league|trophy|champions|premier|tournament|overs|wickets|won by)' | sort | uniq -c | sort -rn | head -n 120
