@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CricSev Stream — Broadcast Cricket Matches Live From Your Phone</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:wght@400;500;600;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header id="cs-header"></header>
+  <section style="background:linear-gradient(135deg,#F2F3F5 0%,#FFFFFF 65%); padding:64px 0;">
+    <div class="container">
+      <div class="grid-2" style="align-items:center; gap:44px;">
+        <div>
+          <h1 class="sec-heading" style="font-size:clamp(34px,4.2vw,52px);">CricSev <span class="text-red">Stream</span></h1>
+          <p style="font-size:18px; color:var(--ink-muted); margin:10px 0 26px;">Let your cricket be seen, shared, and celebrated — straight from your smartphone.</p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn btn-teal btn-lg" href="#features">Explore features</a>
+            <a class="btn btn-teal-outline btn-lg" href="#pricing">See pricing</a>
+          </div>
+        </div>
+        <div style="background:#111; border-radius:26px; padding:10px; box-shadow:var(--shadow-lg); max-width:520px; margin:0 auto; width:100%;">
+          <div style="position:relative; border-radius:18px; overflow:hidden;">
+            <img src="assets/images/livestream-ground.jpg" alt="CricSev Live Stream Broadcast" style="width:100%; height:260px; object-fit:cover; display:block;">
+            <div style="position:absolute; bottom:0; left:0; right:0; background:linear-gradient(90deg,#111827,#1F2937); color:#FFF; padding:8px 14px; display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
+              <span><span style="color:#EF4444;">&#9679;</span> CS 117/0 (12.1)</span>
+              <span style="color:#FACC15;">TARGET 168</span>
+              <span>METRO XI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="section-pad" id="features">
+    <div class="container">
+      <h2 class="sec-heading" style="margin-bottom:28px;">What do <span class="text-red">you get?</span></h2>
+      <div class="grid-3" style="margin-bottom:64px;">
+        <div class="feature-num-item"><div><h3 style="margin:0 0 6px;">Themes and overlays</h3><p class="text-muted" style="margin:0;font-size:14px;">Pick from multiple TV-style score tickers &amp; colors.</p></div><span class="feature-num-big">01</span></div>
+        <div class="feature-num-item"><div><h3 style="margin:0 0 6px;">Instant Replay</h3><p class="text-muted" style="margin:0;font-size:14px;">Replay wickets, sixes &amp; key moments live.</p></div><span class="feature-num-big">02</span></div>
+        <div class="feature-num-item"><div><h3 style="margin:0 0 6px;">YouTube &amp; App Sync</h3><p class="text-muted" style="margin:0;font-size:14px;">Broadcast directly to your ready YouTube channel link.</p></div><span class="feature-num-big">03</span></div>
+      </div>
+
+      <h2 class="sec-heading text-center" id="pricing" style="margin-bottom:28px;">Streaming Plans</h2>
+      <div class="grid-3" style="margin-bottom:56px;">
+        <div class="pricing-card"><div><h3>Per Match</h3><div class="price-amount">&#8377;199</div><p class="text-muted">Single match live pass</p></div><a class="btn btn-teal-outline" href="#" data-coming-soon="Payment checkout ready — connect Razorpay/UPI when launching.">Purchase now</a></div>
+        <div class="pricing-card featured"><span class="premium-ribbon">Popular</span><div><h3>Tournament Pass</h3><div class="price-amount">&#8377;2,499</div><p class="text-muted">Unlimited matches in 1 tournament</p></div><a class="btn btn-teal" href="#" data-coming-soon="Payment checkout ready — connect Razorpay/UPI when launching.">Purchase now</a></div>
+        <div class="pricing-card"><div><h3>Yearly Premium</h3><div class="price-amount">&#8377;14,999</div><p class="text-muted">Year-round live streaming &amp; overlays</p></div><a class="btn btn-teal-outline" href="#" data-coming-soon="Payment checkout ready — connect Razorpay/UPI when launching.">Purchase now</a></div>
+      </div>
+
+      <h2 class="sec-heading text-center" style="margin-bottom:20px;">Watch Tutorial (Hindi / English)</h2>
+      <div class="video-slot" data-video-slot="liveStreamHindiEmbedUrl" style="max-width:760px;">
+        <img src="assets/images/livestream-ground.jpg" alt="Live stream tutorial placeholder">
+        <div class="video-overlay-ui" role="button" tabindex="0">
+          <span class="video-play-btn"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
+          <strong>How to Go Live with CricSev</strong>
+          <span class="video-ready-badge">Video slot ready &mdash; add link in config.js</span>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="cs-footer"></footer>
+  <script src="assets/js/config.js"></script><script src="assets/js/main.js"></script>
+</body>
+</html>

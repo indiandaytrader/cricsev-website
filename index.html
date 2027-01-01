@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CricSev — Free Cricket Scoring App with League Management &amp; Live Scores</title>
+  <meta name="description" content="CricSev (cricsev.com) is the free cricket scoring app with live scores, tournament management, ball-by-ball commentary, player stats, live streaming, and cricket community.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:wght@400;500;600;700&family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header id="cs-header"></header>
+
+  <main id="top">
+    <!-- 1A. Anniversary Red Cover -->
+    <section class="hero-cover" aria-label="CricSev Journey Cover">
+      <div class="hero-cover-years">2027 — Launch</div>
+      <div class="hero-ten-graphic">
+        <svg viewBox="0 0 820 420" role="img" aria-label="CricSev 10 years of grassroots cricket">
+          <defs>
+            <clipPath id="numOneClip">
+              <path d="M168 38 L302 38 L302 382 L208 382 L208 136 L128 170 L96 106 Z"/>
+            </clipPath>
+            <pattern id="collageFill" patternUnits="userSpaceOnUse" width="320" height="400">
+              <image href="assets/images/hero-match.jpg" x="90" y="30" width="220" height="120" preserveAspectRatio="xMidYMid slice"/>
+              <image href="assets/images/polaroid-kit.jpg" x="90" y="150" width="110" height="115" preserveAspectRatio="xMidYMid slice"/>
+              <image href="assets/images/polaroid-huddle.jpg" x="200" y="150" width="110" height="115" preserveAspectRatio="xMidYMid slice"/>
+              <image href="assets/images/livestream-ground.jpg" x="90" y="265" width="220" height="125" preserveAspectRatio="xMidYMid slice"/>
+              <line x1="90" y1="150" x2="310" y2="150" stroke="#FFFFFF" stroke-width="4"/>
+              <line x1="90" y1="265" x2="310" y2="265" stroke="#FFFFFF" stroke-width="4"/>
+              <line x1="200" y1="150" x2="200" y2="265" stroke="#FFFFFF" stroke-width="4"/>
+            </pattern>
+          </defs>
+          <!-- Giant "1" filled with original CricSev cricket photography -->
+          <path d="M168 38 L302 38 L302 382 L208 382 L208 136 L128 170 L96 106 Z" fill="url(#collageFill)" stroke="#FFFFFF" stroke-width="3"/>
+          <!-- Giant white helmet-shaped "0" matching iconic cover style -->
+          <g transform="translate(338, 12)">
+            <ellipse cx="188" cy="196" rx="182" ry="188" fill="#FFFFFF"/>
+            <path d="M98 48 Q112 135 130 198" stroke="#E01E26" stroke-width="11" stroke-linecap="round" stroke-dasharray="18 14" fill="none"/>
+            <path d="M126 36 Q138 122 152 184" stroke="#E01E26" stroke-width="8" stroke-linecap="round" stroke-dasharray="14 12" fill="none"/>
+            <path d="M158 34 Q166 112 176 172" stroke="#E01E26" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 12" fill="none"/>
+            <path d="M84 228 Q144 268 188 268 Q232 268 292 228 Q266 286 206 300 L206 382 L170 382 L170 300 Q110 286 84 228 Z" fill="#E01E26"/>
+          </g>
+        </svg>
+      </div>
+      <a class="hero-scroll-cue" href="#hero-main">Scroll to immerse into our journey &#8595;</a>
+    </section>
+
+    <!-- 1B. Pinned Full-Bleed Photo Hero -->
+    <section class="hero-photo" id="hero-main">
+      <img class="hero-photo-bg" src="assets/images/hero-match.jpg" alt="Grassroots local cricket match on a sunny ground">
+      <div class="hero-photo-overlay"></div>
+      <div class="hero-photo-content">
+        <h1 class="hero-photo-title">Making grassroots cricket world-class.</h1>
+        <p class="hero-photo-sub">For 10 years, we’ve been building for everyone who makes grassroots cricket happen — with CricSev live scoring, tournaments, analytics &amp; more.</p>
+        <div class="hero-photo-actions">
+          <a class="btn btn-teal btn-lg" href="downloads/cricsev.apk" download="CricSev.apk">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download CricSev APK
+          </a>
+          <a class="hero-journey-link" href="#brand-sec">Explore our journey &#8595;</a>
+        </div>
+      </div>
+      <div class="hero-stats-strip">
+        <div class="hero-stats-inner">
+          <div class="hero-stat-item"><span class="hero-stat-num">100%</span><span class="hero-stat-label">FREE Scoring</span></div>
+          <div class="hero-stat-item"><span class="hero-stat-num">Live</span><span class="hero-stat-label">Matches</span></div>
+          <div class="hero-stat-item"><span class="hero-stat-num">India</span><span class="hero-stat-label">Made in India</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Origin Collage (#beginning) -->
+    <section class="sec-beginning" id="beginning">
+      <div class="polaroid polaroid-tl"><img src="assets/images/polaroid-kit.jpg" alt="Cricket kit and pads in sunlit locker room"></div>
+      <div class="polaroid polaroid-tr"><img src="assets/images/polaroid-huddle.jpg" alt="Local cricket team huddle at sunrise"></div>
+      <div class="polaroid polaroid-bl"><img src="assets/images/polaroid-ball.jpg" alt="Red leather cricket ball close-up"></div>
+      <div class="polaroid polaroid-br"><img src="assets/images/video-cover.jpg" alt="Grassroots team celebrating trophy win"></div>
+
+      <div class="beginning-copy">
+        <p class="beginning-eyebrow">In 2027, we start with one simple idea.</p>
+        <h2 class="beginning-heading">Every cricketer deserves to be a <span class="text-red">hero.</span></h2>
+      </div>
+    </section>
+
+    <!-- 3. 6-Pillar Interactive Showcase (#timeline) -->
+    <section class="sec-timeline" id="timeline">
+      <div class="container">
+        <h2 class="sec-heading">One thing led to another.</h2>
+        <p class="sec-subheading">A scoring app became a grassroots cricket ecosystem.</p>
+
+        <div class="timeline-stage">
+          <div class="pillar-rail" role="tablist" aria-label="CricSev ecosystem pillars">
+            <button class="pillar-tab active" type="button" data-pillar="score">Score</button>
+            <button class="pillar-tab" type="button" data-pillar="profile">Profile</button>
+            <button class="pillar-tab" type="button" data-pillar="analyse">Analyse</button>
+            <button class="pillar-tab" type="button" data-pillar="watch">Watch</button>
+            <button class="pillar-tab" type="button" data-pillar="recognise">Recognise</button>
+            <button class="pillar-tab" type="button" data-pillar="organise">Organise</button>
+          </div>
+
+          <div class="pillar-detail">
+            <h3 class="pillar-detail-title" id="pillar-title">Score</h3>
+            <p class="pillar-detail-desc" id="pillar-desc">Record the match.</p>
+            <ul class="pillar-bullets" id="pillar-bullets">
+              <li>Fast ball-by-ball scoring with undo &amp; wagon wheel</li>
+              <li>Auto-calculated strike rates, economy &amp; partnerships</li>
+              <li>Instant live scorecards shared via link</li>
+            </ul>
+            <a class="btn btn-teal-outline btn-sm" id="pillar-link" href="downloads/cricsev.apk" download="CricSev.apk">Try it on CricSev APK</a>
+          </div>
+
+          <div class="phone-col">
+            <div class="phone-mockup" aria-label="CricSev App Preview">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="phone-status"><span>11:57</span><span>5G &bull; 98%</span></div>
+                <div class="phone-app-top">
+                  <span style="font-size:16px;font-weight:700;">&#8249;</span>
+                  <span class="phone-pill-name" id="phone-header">Aarav Deshmukh</span>
+                  <span style="font-size:14px;">&#8599;</span>
+                </div>
+                <div class="phone-tabs">
+                  <span>Matches</span>
+                  <span class="active" id="phone-tab-label">Stats</span>
+                  <span>Trophies</span>
+                  <span>Badges</span>
+                  <span>Teams</span>
+                </div>
+                <div class="phone-body" id="phone-body-content">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <strong style="font-size:14px;">Overall Career</strong>
+                    <span style="font-size:11px;padding:3px 9px;border:1px solid #DDD;border-radius:99px;">Compare</span>
+                  </div>
+                  <div class="phone-stat-grid">
+                    <div class="phone-stat-box"><strong>384</strong><span>Mat</span></div>
+                    <div class="phone-stat-box"><strong>353</strong><span>Inns</span></div>
+                    <div class="phone-stat-box"><strong>75</strong><span>NO</span></div>
+                    <div class="phone-stat-box"><strong>10233</strong><span>Runs</span></div>
+                    <div class="phone-stat-box"><strong>110*</strong><span>HS</span></div>
+                    <div class="phone-stat-box"><strong>36.81</strong><span>Avg</span></div>
+                    <div class="phone-stat-box"><strong>102.48</strong><span>SR</span></div>
+                    <div class="phone-stat-box"><strong>74</strong><span>30s</span></div>
+                    <div class="phone-stat-box"><strong>65</strong><span>50s</span></div>
+                    <div class="phone-stat-box"><strong>6</strong><span>100s</span></div>
+                    <div class="phone-stat-box"><strong>1126</strong><span>4s</span></div>
+                    <div class="phone-stat-box"><strong>293</strong><span>6s</span></div>
+                    <div class="phone-stat-box"><strong>16</strong><span>Ducks</span></div>
+                    <div class="phone-stat-box"><strong>246</strong><span>Won</span></div>
+                    <div class="phone-stat-box"><strong>137</strong><span>Loss</span></div>
+                  </div>
+                  <div style="margin-top:14px;background:#FFF;border:1px solid #ECEEEF;border-radius:10px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;">
+                    <span style="font-size:12px;font-weight:700;color:#D30B24;">&#9679; Leather Ball</span>
+                    <span style="font-size:11px;color:#149B9B;font-weight:600;">Wagon wheel &rarr;</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Curved Red Stats Dome (#scale) -->
+    <section class="sec-scale" id="scale">
+      <div class="sec-scale-curve"></div>
+      <div class="container">
+        <p class="scale-eyebrow">And…</p>
+        <h2 class="scale-title">That opened up a world of cricket.</h2>
+
+        <div class="scale-cards">
+          <div class="scale-card scale-card-white">
+            <div class="scale-card-num" data-count="100" data-suffix="%">100%</div>
+            <div class="scale-card-label">FREE Scoring</div>
+          </div>
+          <div class="scale-card scale-card-soft-1">
+            <div class="scale-card-num" data-count="1" data-suffix="">Live</div>
+            <div class="scale-card-label">Matches</div>
+          </div>
+          <div class="scale-card scale-card-soft-2">
+            <div class="scale-card-num" data-count="23" data-suffix="+">13</div>
+            <div class="scale-card-label">Languages</div>
+          </div>
+          <div class="scale-card scale-card-soft-3">
+            <div class="scale-card-num" data-count="52" data-suffix="+">Free</div>
+            <div class="scale-card-label">Tournament Tools</div>
+          </div>
+          <div class="scale-card scale-card-soft-4">
+            <div class="scale-card-num" data-count="150" data-suffix="+">India</div>
+            <div class="scale-card-label">Made in India</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Dark Interactive Cricket Ground (#beyond) -->
+    <section class="sec-beyond" id="beyond">
+      <div class="container">
+        <div class="beyond-header">
+          <h2>But, it was never just about the players.</h2>
+          <p>Because cricket is bigger than the XI on the field.</p>
+        </div>
+
+        <div class="ground-stage">
+          <span class="role-label rl-1 active" data-role="Players" data-role-desc="Full career stats, badges, comparisons & highlights for every match.">Players</span>
+          <span class="role-label rl-2" data-role="Streamers" data-role-desc="Go live with crisp TV-style score tickers straight from your phone or camera.">Streamers</span>
+          <span class="role-label rl-3" data-role="Coaches" data-role-desc="Track player progress, shot zones, and match insights over every season.">Coaches</span>
+          <span class="role-label rl-4" data-role="Ground owners" data-role-desc="List pitches, box cricket turfs & nets so local teams can discover and book.">Ground owners</span>
+          <span class="role-label rl-5" data-role="Scorers" data-role-desc="Fast, accurate ball-by-ball scoring built for high-pressure local matches.">Scorers</span>
+          <span class="role-label rl-6" data-role="Umpires" data-role-desc="Get listed in the CricSev community and officiate verified tournaments.">Umpires</span>
+          <span class="role-label rl-7" data-role="Academies" data-role-desc="Manage batches, practice matches, and student stats in one place.">Academies</span>
+          <span class="role-label rl-8" data-role="Organisers" data-role-desc="Run schedules, points tables, NRR, and sponsor banners effortlessly.">Organisers</span>
+          <span class="role-label rl-9" data-role="Associations" data-role-desc="Centralized dashboards for district, state, and national leagues.">Associations</span>
+          <span class="role-label rl-10" data-role="You" data-role-desc="Whether you play on Sundays or score every ball — CricSev is built for you.">You</span>
+
+          <div class="cricket-oval" role="img" aria-label="Stylized top-down cricket ground showing ecosystem roles">
+            <div class="inner-circle">
+              <div class="cricket-pitch"></div>
+              <span class="field-dot" style="top:12%; left:22%;"></span>
+              <span class="field-dot" style="top:10%; right:24%;"></span>
+              <span class="field-dot" style="top:46%; left:6%;"></span>
+              <span class="field-dot" style="top:48%; right:6%;"></span>
+              <span class="field-dot" style="bottom:14%; left:20%;"></span>
+              <span class="field-dot" style="bottom:16%; right:20%;"></span>
+            </div>
+            <span class="field-dot teal" style="bottom:8%; left:34%;"></span>
+            <span class="field-dot teal" style="bottom:8%; left:39%;"></span>
+            <span class="field-dot" style="top:20%; left:50%; transform:translateX(-50%);"></span>
+            <span class="field-dot" style="bottom:14%; right:34%;"></span>
+          </div>
+        </div>
+
+        <p class="beyond-active-pill" id="beyond-role-caption">
+          <strong style="color:#7EE0E0;">Players:</strong> Full career stats, badges, comparisons &amp; highlights for every match.
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. Global Footprint Map (#map-sec) -->
+    <section class="sec-map" id="map-sec">
+      <div class="container">
+        <h2 class="sec-heading">The game took us places</h2>
+        <p>Different countries, different grounds, different ways of playing.</p>
+
+        <div class="world-map-wrap">
+          <svg class="world-map-svg" viewBox="0 0 1000 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Global cricket activity map">
+            <!-- Minimalist light-gray continent silhouettes -->
+            <g fill="#EAECEF" stroke="#E0E3E8" stroke-width="0.8">
+              <!-- North America -->
+              <path d="M90 78 L155 58 L245 64 L298 112 L272 152 L245 162 L212 204 L182 222 L152 192 L120 162 L85 128 Z"/>
+              <!-- Greenland -->
+              <path d="M312 36 L388 30 L405 68 L355 96 L316 74 Z"/>
+              <!-- South America -->
+              <path d="M236 226 L284 228 L334 268 L314 338 L272 396 L246 392 L240 326 L218 274 Z"/>
+              <!-- Europe -->
+              <path d="M442 84 L526 70 L578 96 L562 142 L512 150 L460 144 L434 118 Z"/>
+              <!-- Africa -->
+              <path d="M438 164 L522 162 L582 204 L574 268 L536 338 L494 352 L462 302 L442 238 Z"/>
+              <!-- Asia -->
+              <path d="M540 82 L680 68 L828 84 L868 128 L830 182 L772 208 L720 242 L680 264 L646 240 L608 216 L568 184 L542 138 Z"/>
+              <!-- India sub-peninsula prominence -->
+              <path d="M642 192 L696 196 L678 268 L658 276 L638 232 Z"/>
+              <!-- Australia & NZ -->
+              <path d="M776 306 L868 298 L904 334 L886 382 L826 392 L782 368 Z"/>
+              <path d="M918 394 L938 386 L944 416 L916 420 Z"/>
+              <!-- UK / Ireland -->
+              <circle cx="446" cy="112" r="10"/>
+              <!-- Japan / SE Asia -->
+              <path d="M846 164 L864 148 L874 174 L852 190 Z"/>
+              <path d="M736 256 L776 264 L782 282 L732 278 Z"/>
+              <!-- Antarctica -->
+              <path d="M180 442 Q500 416 830 442 L820 458 L195 458 Z"/>
+            </g>
+
+            <!-- Pulsing red hotspots across cricket-playing regions -->
+            <g>
+              <circle cx="668" cy="222" r="6" fill="#E01E26"/><circle class="map-pulse" cx="668" cy="222" r="10" fill="none" stroke="#E01E26" stroke-width="2"/>
+              <circle cx="652" cy="242" r="5" fill="#E01E26"/><circle class="map-pulse" cx="652" cy="242" r="9" fill="none" stroke="#E01E26" stroke-width="2" style="animation-delay:0.4s;"/>
+              <circle cx="678" cy="252" r="5" fill="#E01E26"/><circle class="map-pulse" cx="678" cy="252" r="8" fill="none" stroke="#E01E26" stroke-width="2" style="animation-delay:0.8s;"/>
+              <circle cx="634" cy="198" r="4.5" fill="#E01E26"/>
+              <circle cx="708" cy="212" r="4.5" fill="#E01E26"/>
+              <circle cx="604" cy="204" r="5" fill="#E01E26"/><circle class="map-pulse" cx="604" cy="204" r="8" fill="none" stroke="#E01E26" stroke-width="2" style="animation-delay:1.1s;"/>
+              <circle cx="448" cy="112" r="5" fill="#E01E26"/><circle class="map-pulse" cx="448" cy="112" r="9" fill="none" stroke="#E01E26" stroke-width="2" style="animation-delay:0.6s;"/>
+              <circle cx="492" cy="122" r="4" fill="#E01E26"/>
+              <circle cx="514" cy="108" r="3.8" fill="#E01E26"/>
+              <circle cx="844" cy="356" r="5" fill="#E01E26"/><circle class="map-pulse" cx="844" cy="356" r="9" fill="none" stroke="#E01E26" stroke-width="2" style="animation-delay:1.4s;"/>
+              <circle cx="886" cy="346" r="4.5" fill="#E01E26"/>
+              <circle cx="928" cy="402" r="4" fill="#E01E26"/>
+              <circle cx="520" cy="328" r="5" fill="#E01E26"/><circle class="map-pulse" cx="520" cy="328" r="8" fill="none" stroke="#E01E26" stroke-width="2" style="animation-delay:0.9s;"/>
+              <circle cx="548" cy="264" r="4" fill="#E01E26"/>
+              <circle cx="472" cy="222" r="4" fill="#E01E26"/>
+              <circle cx="242" cy="138" r="5" fill="#E01E26"/><circle class="map-pulse" cx="242" cy="138" r="9" fill="none" stroke="#E01E26" stroke-width="2" style="animation-delay:0.2s;"/>
+              <circle cx="174" cy="148" r="4" fill="#E01E26"/>
+              <circle cx="272" cy="204" r="4.5" fill="#E01E26"/>
+              <circle cx="754" cy="264" r="4" fill="#E01E26"/>
+              <circle cx="856" cy="166" r="4" fill="#E01E26"/>
+            </g>
+          </svg>
+        </div>
+
+        <p class="map-caption">Someone, somewhere, is playing cricket <span class="text-red" style="font-weight:700;">right now.</span></p>
+      </div>
+    </section>
+
+    <!-- 7. Milestone Grid & Scrubber (#firsts) -->
+    <section class="sec-firsts" id="firsts">
+      <div class="container">
+        <h2 class="sec-heading">Ten years. Countless firsts.</h2>
+
+        <div class="firsts-layout">
+          <div class="milestone-grid" id="milestone-grid">
+            <button type="button" class="milestone-card visited" data-ms="0"><span class="milestone-year">2027</span><span class="milestone-icon">&#128241;</span><span class="milestone-label">CricSev Launch</span></button>
+            <button type="button" class="milestone-card visited" data-ms="1"><span class="milestone-year">2027</span><span class="milestone-icon">&#127942;</span><span class="milestone-label">Ball-by-Ball Scoring</span></button>
+            <button type="button" class="milestone-card visited" data-ms="2"><span class="milestone-year">2027</span><span class="milestone-icon">&#11088;</span><span class="milestone-label">Player Profiles</span></button>
+            <button type="button" class="milestone-card active" data-ms="3"><span class="milestone-year">2027</span><span class="milestone-icon">&#128250;</span><span class="milestone-label">SixCast Live Stream</span></button>
+            <button type="button" class="milestone-card" data-ms="4"><span class="milestone-year">2027</span><span class="milestone-icon">&#128269;</span><span class="milestone-label">Tournaments</span></button>
+            <button type="button" class="milestone-card" data-ms="5"><span class="milestone-year">2027</span><span class="milestone-icon">&#129351;</span><span class="milestone-label">Community</span></button>
+            <button type="button" class="milestone-card" data-ms="6"><span class="milestone-year">2027</span><span class="milestone-icon">&#128101;</span><span class="milestone-label">Looking For</span></button>
+            <button type="button" class="milestone-card" data-ms="7"><span class="milestone-year">2027</span><span class="milestone-icon">&#128717;</span><span class="milestone-label">Live Matches</span></button>
+            <button type="button" class="milestone-card" data-ms="8"><span class="milestone-year">2027</span><span class="milestone-icon">&#127951;</span><span class="milestone-label">Insights</span></button>
+            <button type="button" class="milestone-card" data-ms="9"><span class="milestone-year">2027</span><span class="milestone-icon">&#10024;</span><span class="milestone-label">Store — Coming Soon</span></button>
+            <button type="button" class="milestone-card" data-ms="10"><span class="milestone-year">2027</span><span class="milestone-icon">&#127951;</span><span class="milestone-label">Awards — Coming Soon</span></button>
+            <button type="button" class="milestone-card" data-ms="11"><span class="milestone-year">2027</span><span class="milestone-icon">&#128640;</span><span class="milestone-label">The best part?</span></button>
+          </div>
+
+          <div class="milestone-detail">
+            <div class="milestone-detail-year" id="ms-year">2027</div>
+            <p class="milestone-detail-text" id="ms-text">Grassroots cricket went live.</p>
+            <p class="milestone-detail-sub" id="ms-sub">Real-time HD broadcast overlays and phone streaming brought local matches onto living room screens across India.</p>
+          </div>
+        </div>
+
+        <div class="scrubber-bar">
+          <div class="scrubber-track">
+            <div class="scrubber-progress" id="scrubber-progress"></div>
+            <div class="scrubber-thumb" id="scrubber-thumb"></div>
+          </div>
+          <div class="scrubber-years" id="scrubber-years">
+            <button type="button" class="visited" data-ms="0">2027</button>
+            <button type="button" class="visited" data-ms="1">2027</button>
+            <button type="button" class="visited" data-ms="2">2027</button>
+            <button type="button" class="active" data-ms="3">2027</button>
+            <button type="button" data-ms="4">2027</button>
+            <button type="button" data-ms="5">2027</button>
+            <button type="button" data-ms="6">2027</button>
+            <button type="button" data-ms="7">2027</button>
+            <button type="button" data-ms="8">2027</button>
+            <button type="button" data-ms="9">2027</button>
+            <button type="button" data-ms="10">2027</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Brand Video Section (#brand-sec) — Ready Slot for Future Video Link -->
+    <section class="sec-film" id="brand-sec">
+      <div class="container">
+        <h2>But one thing never changed...</h2>
+        <div class="video-slot" data-video-slot="journeyFilmEmbedUrl">
+          <img src="assets/images/video-cover.jpg" alt="CricSev Journey Film Placeholder">
+          <div class="video-overlay-ui" role="button" tabindex="0" aria-label="Play CricSev Journey Film">
+            <span class="video-play-btn">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </span>
+            <strong style="font-size:20px;">CricSev — Our Journey Film</strong>
+            <span class="video-ready-badge">Video slot ready &mdash; link will be added later</span>
+          </div>
+        </div>
+        <a class="founders-note-link" href="founders-note.html">Founder's note &#8594;</a>
+      </div>
+    </section>
+
+    <!-- 9. Closing Dusk CTA (#download) -->
+    <section class="sec-download" id="download">
+      <img class="sec-download-bg" src="assets/images/hero-dusk.jpg" alt="Two grassroots batters walking off a cricket ground at dusk">
+      <div class="sec-download-overlay"></div>
+      <div class="sec-download-content">
+        <div class="download-copy">
+          <div class="download-timeline">2027 &rarr; Launch &rarr; <span class="text-red">&infin;</span></div>
+          <h2>We’re just getting started.</h2>
+          <p>Making grassroots cricket world-class.</p>
+          <div class="download-actions">
+            <a class="btn btn-teal btn-lg" href="downloads/cricsev.apk" download="CricSev.apk">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download CricSev APK
+            </a>
+            <a class="btn btn-white-outline btn-lg" href="apps.html">More App Options</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="cs-footer"></footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Interactive 6-Pillar Tabs
+    const PILLARS = {
+      score: {
+        title: "Score",
+        desc: "Record the match.",
+        bullets: [
+          "Fast ball-by-ball scoring with undo & wagon wheel",
+          "Auto-calculated strike rates, economy & partnerships",
+          "Instant live scorecards shared via link"
+        ],
+        tab: "Stats",
+        header: "Aarav Deshmukh",
+        html: `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="font-size:14px;">Overall Career</strong>
+            <span style="font-size:11px;padding:3px 9px;border:1px solid #DDD;border-radius:99px;">Compare</span>
+          </div>
+          <div class="phone-stat-grid">
+            <div class="phone-stat-box"><strong>384</strong><span>Mat</span></div>
+            <div class="phone-stat-box"><strong>353</strong><span>Inns</span></div>
+            <div class="phone-stat-box"><strong>75</strong><span>NO</span></div>
+            <div class="phone-stat-box"><strong>10233</strong><span>Runs</span></div>
+            <div class="phone-stat-box"><strong>110*</strong><span>HS</span></div>
+            <div class="phone-stat-box"><strong>36.81</strong><span>Avg</span></div>
+            <div class="phone-stat-box"><strong>102.48</strong><span>SR</span></div>
+            <div class="phone-stat-box"><strong>74</strong><span>30s</span></div>
+            <div class="phone-stat-box"><strong>65</strong><span>50s</span></div>
+          </div>
+          <div style="margin-top:12px;background:#FFF;border:1px solid #ECEEEF;border-radius:10px;padding:12px;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:6px;"><span>Royal XI</span><span>164/6 (20.0)</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:#777;"><span>Metro Strikers</span><span>142/8 (18.4)</span></div>
+          </div>`
+      },
+      profile: {
+        title: "Profile",
+        desc: "Give every player an identity.",
+        bullets: [
+          "Verified grassroots career stats across tournaments",
+          "Digital trophies, MVP badges & batting/bowling ranks",
+          "Shareable player card for teams and trials"
+        ],
+        tab: "Badges",
+        header: "Rohan Verma",
+        html: `
+          <div style="text-align:center;padding:14px 8px;background:#FFF;border-radius:12px;border:1px solid #ECEEEF;">
+            <div style="width:62px;height:62px;border-radius:50%;margin:0 auto 8px;background:linear-gradient(135deg,#D30B24,#149B9B);color:#FFF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;">RV</div>
+            <strong style="font-size:15px;">Rohan Verma</strong>
+            <div style="font-size:11px;color:#777;">Right-hand Batter &bull; All-rounder</div>
+          </div>
+          <div class="phone-stat-grid" style="margin-top:12px;">
+            <div class="phone-stat-box"><strong>42</strong><span>MVPs</span></div>
+            <div class="phone-stat-box"><strong>18</strong><span>Trophies</span></div>
+            <div class="phone-stat-box"><strong>94</strong><span>Wkts</span></div>
+          </div>
+          <div style="margin-top:12px;background:#FFF;border:1px solid #ECEEEF;border-radius:10px;padding:10px;font-size:12px;color:#333;">&#127941; Century Club &bull; Hat-trick Hero &bull; Top Scorer</div>`
+      },
+      analyse: {
+        title: "Analyse",
+        desc: "Understand the game better.",
+        bullets: [
+          "Deep batting & bowling match-up breakdowns",
+          "Manhattan, Worm & Run-rate comparison charts",
+          "Head-to-head team strength reports"
+        ],
+        tab: "Insights",
+        header: "CricSev Insights",
+        html: `
+          <div style="background:#FFF;border:1px solid #ECEEEF;border-radius:12px;padding:14px;">
+            <strong style="font-size:13px;">Wagon Wheel Summary</strong>
+            <div style="width:150px;height:150px;margin:14px auto;border-radius:50%;background:radial-gradient(circle,#1F5137 0%,#266847 100%);border:3px solid #EAECEF;position:relative;">
+              <div style="position:absolute;top:50%;left:50%;width:2px;height:68px;background:#FFEB3B;transform:translate(-50%,-100%) rotate(32deg);transform-origin:bottom;"></div>
+              <div style="position:absolute;top:50%;left:50%;width:2px;height:62px;background:#4FC3F7;transform:translate(-50%,-100%) rotate(-48deg);transform-origin:bottom;"></div>
+              <div style="position:absolute;top:50%;left:50%;width:2px;height:70px;background:#FF5252;transform:translate(-50%,-100%) rotate(118deg);transform-origin:bottom;"></div>
+            </div>
+            <div style="display:flex;justify-content:space-around;font-size:11px;font-weight:600;"><span>4s: 14</span><span>6s: 5</span><span>SR: 158.2</span></div>
+          </div>`
+      },
+      watch: {
+        title: "Watch",
+        desc: "Bring the game to more people.",
+        bullets: [
+          "Stream matches directly from a phone or camera",
+          "Broadcast-grade CricSev score ticker overlays",
+          "Auto-clipped boundary and wicket highlights"
+        ],
+        tab: "Live",
+        header: "Live Stream",
+        html: `
+          <div style="border-radius:12px;overflow:hidden;border:1px solid #E5E7EB;background:#111;">
+            <img src="assets/images/livestream-ground.jpg" alt="Live cricket match" style="width:100%;height:150px;object-fit:cover;">
+            <div style="padding:8px 10px;background:#111827;color:#FFF;display:flex;justify-content:space-between;font-size:11px;font-weight:700;">
+              <span style="color:#FF4D57;">&#9679; LIVE</span><span>CS XI 118/3 (13.2)</span>
+            </div>
+          </div>
+          <div style="margin-top:12px;background:#FFF;border:1px solid #ECEEEF;border-radius:10px;padding:12px;font-size:12px;">
+            <strong>Score Ticker Overlay Themes</strong><br><span style="color:#777;">Switch colors, sponsor logos &amp; animations live.</span>
+          </div>`
+      },
+      recognise: {
+        title: "Recognise",
+        desc: "Give great performances their due.",
+        bullets: [
+          "Community leaderboards by city, state & ball type",
+          "CricSev Awards — coming soon",
+          "Instant shareable match milestone posters"
+        ],
+        tab: "Awards",
+        header: "CricSev Awards",
+        html: `
+          <div style="background:linear-gradient(135deg,#1C160C,#3A2A12);color:#F5DA99;border-radius:12px;padding:20px;text-align:center;">
+            <div style="font-size:32px;">&#127942;</div>
+            <strong style="font-size:16px;display:block;margin-top:6px;">Player of the Year</strong>
+            <span style="font-size:11px;color:#E5CFA0;">CricSev Awards — Coming Soon</span>
+          </div>
+          <div style="margin-top:12px;background:#FFF;border:1px solid #ECEEEF;border-radius:10px;padding:10px;font-size:12px;"><strong>Top Batter:</strong> 1,420 Runs &bull; 145 SR</div>`
+      },
+      organise: {
+        title: "Organise",
+        desc: "Empower tournaments and communities.",
+        bullets: [
+          "One-tap fixtures, points tables & automatic NRR",
+          "Sponsor branding ribbons & Super Sponsor slots",
+          "Free 9-step tournament organising handbook"
+        ],
+        tab: "Table",
+        header: "Premier League",
+        html: `
+          <div style="background:#FFF;border:1px solid #ECEEEF;border-radius:12px;overflow:hidden;">
+            <div style="padding:8px 12px;background:#149B9B;color:#FFF;font-size:12px;font-weight:700;">Points Table &bull; Group A</div>
+            <div style="padding:10px 12px;font-size:12px;display:grid;gap:8px;">
+              <div style="display:flex;justify-content:space-between;"><strong>1. Deccan Strikers</strong><span>10 pts</span></div>
+              <div style="display:flex;justify-content:space-between;"><span>2. Metro Warriors</span><span>8 pts</span></div>
+              <div style="display:flex;justify-content:space-between;"><span>3. City Royals</span><span>6 pts</span></div>
+              <div style="display:flex;justify-content:space-between;"><span>4. Coastal XI</span><span>4 pts</span></div>
+            </div>
+          </div>`
+      }
+    };
+
+    document.querySelectorAll(".pillar-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pillar-tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const data = PILLARS[btn.getAttribute("data-pillar")];
+        if (!data) return;
+        document.getElementById("pillar-title").textContent = data.title;
+        document.getElementById("pillar-desc").textContent = data.desc;
+        document.getElementById("pillar-bullets").innerHTML = data.bullets.map((b) => `<li>${b}</li>`).join("");
+        document.getElementById("phone-tab-label").textContent = data.tab;
+        document.getElementById("phone-header").textContent = data.header;
+        document.getElementById("phone-body-content").innerHTML = data.html;
+      });
+    });
+
+    // Interactive Beyond Ground Role Selector
+    document.querySelectorAll(".role-label").forEach((lbl) => {
+      lbl.addEventListener("click", () => {
+        document.querySelectorAll(".role-label").forEach((l) => l.classList.remove("active"));
+        lbl.classList.add("active");
+        document.getElementById("beyond-role-caption").innerHTML =
+          `<strong style="color:#7EE0E0;">${lbl.getAttribute("data-role")}:</strong> ${lbl.getAttribute("data-role-desc")}`;
+      });
+    });
+
+    // Interactive Milestone Grid & Scrubber
+    const MILESTONES = [
+      { year: "2027", text: "CricSev launches in 2027.", sub: "Free ball-by-ball scoring, tournaments and SixCast live streaming for grassroots cricket." },
+      { year: "2027", text: "CricSev launches in 2027.", sub: "Free ball-by-ball scoring, tournaments and SixCast live streaming for grassroots cricket." },
+      { year: "2027", text: "CricSev launches in 2027.", sub: "Free ball-by-ball scoring, tournaments and SixCast live streaming for grassroots cricket." },
+      { year: "2027", text: "CricSev launches in 2027.", sub: "Free ball-by-ball scoring, tournaments and SixCast live streaming for grassroots cricket." },
+      { year: "2027", text: "CricSev launches in 2027.", sub: "Free ball-by-ball scoring, tournaments and SixCast live streaming for grassroots cricket." },
+      { year: "2027", text: "CricSev launches in 2027.", sub: "Free ball-by-ball scoring, tournaments and SixCast live streaming for grassroots cricket." },
+      { year: "2027", text: "CricSev launches in 2027.", sub: "Free ball-by-ball scoring, tournaments and SixCast live streaming for grassroots cricket." },
+      { year: "2027", text: "CricSev launches in 2027.", sub: "Free ball-by-ball scoring, tournaments and SixCast live streaming for grassroots cricket." },
+      { year: "2027", text: "CricSev launches in 2027.", sub: "Free ball-by-ball scoring, tournaments and SixCast live streaming for grassroots cricket." },
+      { year: "2027", text: "CricSev launches in 2027.", sub: "Free ball-by-ball scoring, tournaments and SixCast live streaming for grassroots cricket." },
+      { year: "2027", text: "CricSev launches in 2027.", sub: "Free ball-by-ball scoring, tournaments and SixCast live streaming for grassroots cricket." },
+      { year: "∞", text: "The best part is still ahead.", sub: "Building the world's home for grassroots cricket together." }
+    ];
+
+    function selectMilestone(idx) {
+      const pct = Math.min(100, Math.round((idx / 10) * 100));
+      document.querySelectorAll(".milestone-card").forEach((c) => {
+        const i = Number(c.getAttribute("data-ms"));
+        c.classList.toggle("active", i === idx);
+        c.classList.toggle("visited", i < idx);
+      });
+      document.querySelectorAll("#scrubber-years button").forEach((b) => {
+        const i = Number(b.getAttribute("data-ms"));
+        b.classList.toggle("active", i === idx);
+        b.classList.toggle("visited", i < idx);
+      });
+      document.getElementById("ms-year").textContent = MILESTONES[idx].year;
+      document.getElementById("ms-text").textContent = MILESTONES[idx].text;
+      document.getElementById("ms-sub").textContent = MILESTONES[idx].sub;
+      document.getElementById("scrubber-progress").style.width = `${pct}%`;
+      document.getElementById("scrubber-thumb").style.left = `${pct}%`;
+    }
+
+    document.querySelectorAll("[data-ms]").forEach((el) => {
+      el.addEventListener("click", () => selectMilestone(Number(el.getAttribute("data-ms"))));
+    });
+  </script>
+</body>
+</html>

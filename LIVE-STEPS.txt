@@ -1,0 +1,5 @@
+CricSev live steps (no payment)
+1. GitHub indiandaytrader/cricsev-website repo me is ZIP ki saari files root me upload karo (index.html root par).
+2. Settings > Pages > Branch main, folder /(root), Custom domain cricsev.com, Enforce HTTPS.
+3. GoDaddy selgoyt@gmail.com > cricsev.com DNS: A @ 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153; CNAME www indiandaytrader.github.io. Parking records hatao, MX mat chhedo.
+4. Test https://cricsev.com aur https://cricsev.com/downloads/cricsev.apk

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CricSev Awards — Coming Soon — Recognising Grassroots FREE Scoring</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:wght@400;500;600;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="awards-body">
+  <header id="cs-header"></header>
+  <main>
+    <section class="awards-hero">
+      <div class="container">
+        <img src="assets/images/logo.svg" alt="CricSev" width="64" height="64" style="margin:0 auto 12px; filter:drop-shadow(0 0 18px rgba(201,148,62,0.45));">
+        <div style="font-size:14px;color:var(--brand-gold-soft);letter-spacing:0.1em;text-transform:uppercase;font-weight:700;">&#10022; CricSev &#10022;</div>
+        <h1 class="awards-title">Awards — Coming Soon</h1>
+        <p style="max-width:540px;margin:0 auto 24px;color:rgba(255,255,255,0.78);font-size:17px;">CricSev Awards are coming soon. We will celebrate players, scorers, umpires and organisers after the first season on CricSev.</p>
+        <a class="btn" style="background:linear-gradient(135deg,#E8C47B,#C9943E);color:#141008;border-radius:99px;padding:12px 26px;" href="#categories">How the Awards work</a>
+
+        <div class="countdown-box">
+          <div style="font-size:13px;color:var(--brand-gold-soft);font-weight:700;">Announcing winners on 27.01.2027</div>
+          <div class="countdown-grid">
+            <div class="countdown-unit"><div class="countdown-num" id="cd-d">25</div><small style="color:#AAA;">Days</small></div>
+            <div class="countdown-unit"><div class="countdown-num" id="cd-h">16</div><small style="color:#AAA;">Hours</small></div>
+            <div class="countdown-unit"><div class="countdown-num" id="cd-m">07</div><small style="color:#AAA;">Minutes</small></div>
+            <div class="countdown-unit"><div class="countdown-num" id="cd-s">42</div><small style="color:#AAA;">Seconds</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" id="categories">
+      <div class="container">
+        <div class="grid-3">
+          <div class="gold-card"><div style="font-size:28px;margin-bottom:10px;">&#11088;</div><h3 style="margin:0 0 8px;color:var(--brand-gold-soft);">Popularity Awards</h3><p style="color:#BBB;font-size:14px;margin:0;">Fan-voted honours are planned for a future season.</p></div>
+          <div class="gold-card"><div style="font-size:28px;margin-bottom:10px;">&#127942;</div><h3 style="margin:0 0 8px;color:var(--brand-gold-soft);">Categories &amp; Criteria</h3><p style="color:#BBB;font-size:14px;margin:0;">Transparent performance rules across leather, tennis, and box cricket.</p></div>
+          <div class="gold-card"><div style="font-size:28px;margin-bottom:10px;">&#127894;</div><h3 style="margin:0 0 8px;color:var(--brand-gold-soft);">Future Winners</h3><p style="color:#BBB;font-size:14px;margin:0;">Winners will be announced here after the first CricSev season.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="cs-footer"></footer>
+  <script src="assets/js/config.js"></script><script src="assets/js/main.js"></script>
+  <script>
+    const target = new Date("2027-01-27T18:00:00+05:30").getTime();
+    function tick() {
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById("cd-d").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("cd-h").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+      document.getElementById("cd-m").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+      document.getElementById("cd-s").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+    }
+    tick(); setInterval(tick, 1000);
+  </script>
+</body>
+</html>
